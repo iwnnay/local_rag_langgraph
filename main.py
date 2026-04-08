@@ -17,14 +17,14 @@ class State(TypedDict):
 def retrieve(state: State):
     print("Retrieving documents...")
     # Initialize embeddings and Chroma
-    embeddings = OllamaEmbeddings(model=MODEL_NAME)
+    embeddings = OllamaEmbeddings(model="embeddinggemma:300m")
     vectorstore = Chroma(
         persist_directory=DB_DIR,
         embedding_function=embeddings
     )
 
     # Perform similarity search
-    docs = vectorstore.similarity_search(state["query"], k=3)
+    docs = vectorstore.similarity_search(query=state["query"])
 
     # Extract content from documents
     context = [doc.page_content for doc in docs]
@@ -49,6 +49,9 @@ def generate(state: State):
         f"Question: {state['query']}\n\n"
         "Answer:"
     )
+
+    print(prompt)
+    # exit()
 
     response = llm.invoke(prompt)
     return {"response": response.content}

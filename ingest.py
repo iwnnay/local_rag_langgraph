@@ -7,7 +7,7 @@ from langchain_chroma import Chroma
 # Configuration
 INPUT_DIR = "inputs"
 DB_DIR = "chroma_db"
-MODEL_NAME = "gemma4:31b"
+MODEL_NAME = "embeddinggemma:300m"
 
 def ingest_pdfs():
     # 1. Load PDFs from the inputs directory
