@@ -1,0 +1,13 @@
+2026-04-08 18:40:05,679 - parse - INFO - Ingesting: .\inputs\test.txt
+2026-04-08 18:40:05,733 - parse - INFO - Created 1 chunks
+2026-04-08 18:40:28,381 - parse - INFO - Ingesting: .\inputs\test.txt
+2026-04-08 18:40:28,430 - parse - INFO - Created 1 chunks
+2026-04-08 18:43:20,682 - parse - INFO - Ingesting: .\inputs\test.txt
+2026-04-08 18:43:20,732 - parse - INFO - Created 1 chunks
+2026-04-08 18:43:24,640 - parse - INFO - Ingestion complete
+2026-04-08 18:43:55,793 - prompt - INFO - Prompt: What vector database are we using?
+2026-04-08 18:43:55,793 - prompt - INFO - Mode: chroma_rag
+2026-04-08 18:44:16,319 - prompt - INFO - Response generated
+2026-04-08 18:44:51,560 - prompt - INFO - Prompt: What kind of documents can be ingested?
+2026-04-08 18:44:51,560 - prompt - INFO - Mode: chroma_rag
+2026-04-08 18:45:07,095 - prompt - INFO - Response generated
