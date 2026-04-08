@@ -24,19 +24,19 @@ It will do this by taking an argument and determining what type of document it i
 ```
 --> src
     --> ingestion
-        --> web_ingestion
-        --> pdf_ingestion
-        --> text_ingestion
+        --> web_ingestion.py
+        --> pdf_ingestion.py
+        --> text_ingestion.py
     --> storage
-        --> chroma_retrieval
-        --> chroma_insertion
+        --> chroma_retrieval.py
+        --> chroma_insertion.py
     --> graphs
-        --> chroma_rag
-        --> general
+        --> chroma_rag.py
+        --> general.py
     --> llms
-        --> ollama_llm
-        --> openai_llm
-        --> gemini_llm 
+        --> ollama_llm.py
+        --> openai_llm.py
+        --> gemini_llm .py
     --> utils
         --> config.py
         --> logger.py
@@ -69,10 +69,18 @@ To simplify the code and make everything swappable, there will be three ingestio
 - **PDFIngestion**
 - **TextIngestion**
 - **WebIngestion**
+- 
+#### Interface Definition
+- **chunks_from_resource(resource_path: str) -> List[Chunks]**: This will take a file path and return the chunks needed to be stored in the vector database.
 
 ### Storage Classes
+We'll store the ChromaDB in the `chroma_db` directory.
 - **ChromaInsertion**: This will take the chunks from the ingestion classes and store them in the vector database.
 - **ChromaRetrieval**: This will retrieve the relevant documents from the vector database.
+
+#### General Info
+- Utilize langchain's RecursiveCharacterTextSplitter to split the text into chunks.
+- The chunk size will be 10,000 characters with a standard chunk overlap of 5%
 
 ### LLM Classes
 The LLM classes will have a shared interface so they can be swapped out easily.
@@ -80,15 +88,22 @@ The LLM classes will have a shared interface so they can be swapped out easily.
 - **OpenAILLM**: This will be the remote LLM.
 - **GeminiLLM**: This will be the remote LLM.
 
+#### Interface Definition
+- **generate_response(prompt: str) -> str**: This will take a prompt and return a response.
+- **__init__(config: Config)**: This will take a config object and use it to initialize the LLM.
+- **sources(documents: List[Document])**: This sets a list of ducuments on the class and if they are present during the response generation process they will be used.
+
 ### Utils
 - **Config**: This will be used to store to determine the LLM configuration. For now, we'll always use ChromaDB and the same embedding model for the vector database. The config will look in the .env files and pull out required API keys and such so they can be passed into whichever LLM class to be used properly
 - **Logger**: This will be used to log messages to a file at `logs/{env}.log` and also to print them out if they're in debug mode.
 
 ### .env
-This will contain the following:
+This will contain the following be stored here with development values:
+- **ENV**: This will be development or production, set to development for now.
 - **API_KEY**: This will be the API key for the LLM.
-- **EMBEDDING_MODEL**: This will be the embedding model to be used.
+- **EMBEDDING_MODEL**: This will be the embedding model to be used. This will be `mxbai-embed-large` in development.
 - **DEBUG**: This will be used to determine whether or not to print out messages to the console.
 - **LOG_FILE**: This will be the name of the log file.
 - **LLM_MODEL**: This will be the LLM model to be used.
 - **LLM_IMAGE_MODEL**: This will be the LLM image model to be used.
+- **OLLAMA_BASE_URL**: This will be set to `http://localhost:11434`  in development.
