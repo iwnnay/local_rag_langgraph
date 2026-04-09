@@ -1,0 +1,111 @@
+2026-04-08 21:22:54,804 - langgraph_rag - INFO - Starting ingestion for: .\inputs\test.txt
+2026-04-08 21:22:54,805 - langgraph_rag - INFO - Created 1 chunks from resource
+2026-04-08 21:22:54,899 - langgraph_rag - INFO - Created new collection: documents
+2026-04-08 21:22:58,329 - langgraph_rag - INFO - Inserted batch of 1 chunks
+2026-04-08 21:22:58,329 - langgraph_rag - INFO - Total chunks inserted: 1
+2026-04-08 21:22:58,329 - langgraph_rag - INFO - Ingestion completed successfully
+2026-04-08 21:23:29,734 - langgraph_rag - INFO - Running RAG query: What vector DB are we using?
+2026-04-08 21:23:29,797 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 21:23:29,798 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 21:23:29,858 - langgraph_rag - DEBUG - Retrieving documents for query: What vector DB are we using?...
+2026-04-08 21:23:31,996 - langgraph_rag - INFO - Retrieved 1 documents
+2026-04-08 21:23:31,997 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 21:23:31,997 - langgraph_rag - INFO - Initializing OllamaLLM with model: llama3.2
+2026-04-08 21:23:32,008 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following documents for relevance to the question: "What vector DB are we using?"
+
+Documen...
+2026-04-08 21:24:30,704 - langgraph_rag - INFO - Running RAG query: What vector DB are we using?
+2026-04-08 21:24:30,761 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 21:24:30,762 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 21:24:30,822 - langgraph_rag - DEBUG - Retrieving documents for query: What vector DB are we using?...
+2026-04-08 21:24:32,928 - langgraph_rag - INFO - Retrieved 1 documents
+2026-04-08 21:24:32,929 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 21:24:32,929 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:24:32,939 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following documents for relevance to the question: "What vector DB are we using?"
+
+Documen...
+2026-04-08 21:24:47,247 - langgraph_rag - DEBUG - Grading response: Document 1: NOT_RELEVANT
+2026-04-08 21:24:47,248 - langgraph_rag - INFO - Response agent: Generating final response
+2026-04-08 21:24:47,249 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:24:47,259 - langgraph_rag - DEBUG - Generating response with prompt: What vector DB are we using?...
+2026-04-08 21:25:49,652 - langgraph_rag - INFO - Starting ingestion for: .\inputs\test.txt
+2026-04-08 21:25:49,653 - langgraph_rag - INFO - Created 1 chunks from resource
+2026-04-08 21:25:51,839 - langgraph_rag - INFO - Inserted batch of 1 chunks
+2026-04-08 21:25:51,840 - langgraph_rag - INFO - Total chunks inserted: 1
+2026-04-08 21:25:51,840 - langgraph_rag - INFO - Ingestion completed successfully
+2026-04-08 21:26:24,865 - langgraph_rag - INFO - Running RAG query: What is the project creator's name?
+2026-04-08 21:26:24,923 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 21:26:24,923 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 21:26:24,983 - langgraph_rag - DEBUG - Retrieving documents for query: What is the project creator's name?...
+2026-04-08 21:26:27,120 - langgraph_rag - INFO - Retrieved 2 documents
+2026-04-08 21:26:27,122 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 21:26:27,122 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:26:27,132 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following documents for relevance to the question: "What is the project creator's name?"
+
+...
+2026-04-08 21:26:33,943 - langgraph_rag - DEBUG - Grading response: 1. NOT_RELEVANT
+2. NOT_RELEVANT
+2026-04-08 21:26:33,944 - langgraph_rag - INFO - Response agent: Generating final response
+2026-04-08 21:26:33,945 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:26:33,955 - langgraph_rag - DEBUG - Generating response with prompt: What is the project creator's name?...
+2026-04-08 21:27:04,190 - langgraph_rag - INFO - Starting ingestion for: https://en.wikipedia.org/wiki/Disc_golf
+2026-04-08 21:27:04,190 - langgraph_rag - INFO - Loading web content from: https://en.wikipedia.org/wiki/Disc_golf
+2026-04-08 21:27:05,136 - langgraph_rag - INFO - Created 1 chunks from resource
+2026-04-08 21:27:07,324 - langgraph_rag - INFO - Inserted batch of 1 chunks
+2026-04-08 21:27:07,324 - langgraph_rag - INFO - Total chunks inserted: 1
+2026-04-08 21:27:07,324 - langgraph_rag - INFO - Ingestion completed successfully
+2026-04-08 21:27:31,468 - langgraph_rag - INFO - Running RAG query: When did the Iran War start?
+2026-04-08 21:27:31,527 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 21:27:31,527 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 21:27:31,588 - langgraph_rag - DEBUG - Retrieving documents for query: When did the Iran War start?...
+2026-04-08 21:27:33,693 - langgraph_rag - INFO - Retrieved 3 documents
+2026-04-08 21:27:33,694 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 21:27:33,694 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:27:33,705 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following documents for relevance to the question: "When did the Iran War start?"
+
+Documen...
+2026-04-08 21:27:40,317 - langgraph_rag - DEBUG - Grading response: 1. NOT_RELEVANT
+2. NOT_RELEVANT
+3. NOT_RELEVANT
+2026-04-08 21:27:40,318 - langgraph_rag - INFO - Response agent: Generating final response
+2026-04-08 21:27:40,318 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:27:40,328 - langgraph_rag - DEBUG - Generating response with prompt: When did the Iran War start?...
+2026-04-08 21:28:10,129 - langgraph_rag - INFO - Running RAG query: What is disc golf?
+2026-04-08 21:28:10,186 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 21:28:10,186 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 21:28:10,247 - langgraph_rag - DEBUG - Retrieving documents for query: What is disc golf?...
+2026-04-08 21:28:14,044 - langgraph_rag - INFO - Retrieved 3 documents
+2026-04-08 21:28:14,045 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 21:28:14,045 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:28:14,056 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following documents for relevance to the question: "What is disc golf?"
+
+Documents:
+1. Thi...
+2026-04-08 21:28:20,914 - langgraph_rag - DEBUG - Grading response: 1. NOT_RELEVANT
+2. NOT_RELEVANT
+3. NOT_RELEVANT
+2026-04-08 21:28:20,915 - langgraph_rag - INFO - Response agent: Generating final response
+2026-04-08 21:28:20,916 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:28:20,926 - langgraph_rag - DEBUG - Generating response with prompt: What is disc golf?...
+2026-04-08 21:28:54,115 - langgraph_rag - INFO - Running RAG query: Tell me everything you know
+2026-04-08 21:28:54,173 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 21:28:54,173 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 21:28:54,234 - langgraph_rag - DEBUG - Retrieving documents for query: Tell me everything you know...
+2026-04-08 21:28:56,330 - langgraph_rag - INFO - Retrieved 3 documents
+2026-04-08 21:28:56,331 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 21:28:56,332 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:28:56,342 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following documents for relevance to the question: "Tell me everything you know"
+
+Document...
+2026-04-08 21:29:04,925 - langgraph_rag - DEBUG - Grading response: 1. RELEVANT
+2. RELEVANT
+3. NOT_RELEVANT
+2026-04-08 21:29:04,927 - langgraph_rag - INFO - Response agent: Generating final response
+2026-04-08 21:29:04,927 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:29:04,942 - langgraph_rag - DEBUG - Generating response with prompt: Tell me everything you know...
+2026-04-08 21:33:38,443 - langgraph_rag - INFO - Starting ingestion for: https://en.wikipedia.org/wiki/Disc_golf
+2026-04-08 21:33:38,443 - langgraph_rag - INFO - Loading web content from: https://en.wikipedia.org/wiki/Disc_golf
+2026-04-08 21:33:38,707 - langgraph_rag - INFO - Created 1 chunks from resource
+2026-04-08 21:33:40,877 - langgraph_rag - INFO - Inserted batch of 1 chunks
+2026-04-08 21:33:40,877 - langgraph_rag - INFO - Total chunks inserted: 1
+2026-04-08 21:33:40,877 - langgraph_rag - INFO - Ingestion completed successfully
