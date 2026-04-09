@@ -40,7 +40,6 @@ It will do this by taking an argument and determining what type of document it i
     --> utils
         --> config.py
         --> logger.py
---> scripts
     --> parse.py
     --> prompt.py
 --> .env
