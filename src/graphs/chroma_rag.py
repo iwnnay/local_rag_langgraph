@@ -2,7 +2,7 @@ from typing import TypedDict
 
 from langchain_core.documents import Document
 
-from src.llms import gel_llm
+from src.llms import get_llm
 from src.storage import ChromaRetrieval
 from src.utils.config import config
 from src.utils.logger import logger
@@ -11,6 +11,7 @@ from src.utils.logger import logger
 class ChromaRAGState(TypedDict):
     prompt: str
     documents: list[Document]
+    summaries: list[str]
     graded_documents: list[Document]
     response: str
     llm_type: str
@@ -28,14 +29,34 @@ def retrieval_agent(state: ChromaRAGState) -> dict:
     return {"documents": documents}
 
 
+def summarization_agent(state: ChromaRAGState) -> dict:
+    logger.info("Summarization agent: Creating document summaries")
+    llm = get_llm(state.get("llm_type", "ollama"), config)
+
+
+    summaries = []
+    for doc in state["documents"]:
+        print(doc.page_content)
+        summary_prompt = f"""Summarize the following document concisely, preserving all key information that could be relevant to answering questions:
+
+{doc.page_content}
+
+Provide a detailed summary that captures the main points and important details."""
+        summary = llm.generate_response(summary_prompt)
+        summaries.append(summary)
+        logger.debug(f"Created summary for document {len(summaries)}")
+
+    return {"summaries": summaries}
+
+
 def grading_agent(state: ChromaRAGState) -> dict:
     logger.info("Grading agent: Evaluating document relevance")
     llm = get_llm(state.get("llm_type", "ollama"), config)
 
-    grade_prompt = f"""Grade the following documents for relevance to the question: "{state["prompt"]}"
+    grade_prompt = f"""Grade the following document summaries for relevance to the question: "{state["prompt"]}"
 
 Documents:
-{chr(10).join([f"{i + 1}. {doc.page_content[:200]}..." for i, doc in enumerate(state["documents"])])}
+{chr(10).join([f"{i + 1}. {summary}" for i, summary in enumerate(state["summaries"])])}
 
 Rate each document as RELEVANT or NOT_RELEVANT. Consider if the document contains information that helps answer the question.
 """
@@ -45,9 +66,9 @@ Rate each document as RELEVANT or NOT_RELEVANT. Consider if the document contain
 
     graded = [
         doc
-        for doc in state["documents"]
+        for doc, summary in zip(state["documents"], state["summaries"])
         if "RELEVANT" in grade_response.upper()
-        or doc.page_content[:100] in grade_response.upper()
+        or summary[:100] in grade_response.upper()
     ]
 
     if not graded:
@@ -73,12 +94,14 @@ def build_chroma_rag_graph():
 
     workflow.add_node("manager", manager_agent)
     workflow.add_node("retrieval", retrieval_agent)
+    workflow.add_node("summarization", summarization_agent)
     workflow.add_node("grading", grading_agent)
     workflow.add_node("response", response_agent)
 
     workflow.set_entry_point("manager")
     workflow.add_edge("manager", "retrieval")
-    workflow.add_edge("retrieval", "grading")
+    workflow.add_edge("retrieval", "summarization")
+    workflow.add_edge("summarization", "grading")
     workflow.add_edge("grading", "response")
     workflow.add_edge("response", END)
 
@@ -90,6 +113,7 @@ def run_chroma_rag(prompt: str, llm_type: str = "ollama") -> str:
     initial_state = ChromaRAGState(
         prompt=prompt,
         documents=[],
+        summaries=[],
         graded_documents=[],
         response="",
         llm_type=llm_type,

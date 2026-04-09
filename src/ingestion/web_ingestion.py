@@ -14,5 +14,6 @@ class WebIngestion(BaseIngestion):
         except RequestException as e:
             return f"Error {e.response.status_code if e.response else 'unknown'}: Failed to load web content"
         if docs:
+            logger.info(f"Loaded documents from web resource {docs}")
             return docs[0].page_content
         return ""

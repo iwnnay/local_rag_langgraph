@@ -109,3 +109,131 @@ Document...
 2026-04-08 21:33:40,877 - langgraph_rag - INFO - Inserted batch of 1 chunks
 2026-04-08 21:33:40,877 - langgraph_rag - INFO - Total chunks inserted: 1
 2026-04-08 21:33:40,877 - langgraph_rag - INFO - Ingestion completed successfully
+2026-04-08 21:42:21,462 - langgraph_rag - INFO - Running RAG query: Tell me everything you know
+2026-04-08 21:42:21,520 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 21:42:21,520 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 21:42:21,582 - langgraph_rag - DEBUG - Retrieving documents for query: Tell me everything you know...
+2026-04-08 21:42:24,759 - langgraph_rag - INFO - Retrieved 4 documents
+2026-04-08 21:42:24,760 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 21:42:24,760 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:42:24,771 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following documents for relevance to the question: "Tell me everything you know"
+
+Document...
+2026-04-08 21:42:39,639 - langgraph_rag - DEBUG - Grading response: 1. RELEVANT
+2. RELEVANT
+3. NOT_RELEVANT
+4. NOT_RELEVANT
+2026-04-08 21:42:39,640 - langgraph_rag - INFO - Response agent: Generating final response
+2026-04-08 21:42:39,640 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:42:39,652 - langgraph_rag - DEBUG - Generating response with prompt: Tell me everything you know...
+2026-04-08 21:43:09,479 - langgraph_rag - INFO - Running RAG query: What year was Disc Golf made popular?
+2026-04-08 21:43:09,539 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 21:43:09,539 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 21:43:09,603 - langgraph_rag - DEBUG - Retrieving documents for query: What year was Disc Golf made popular?...
+2026-04-08 21:43:13,631 - langgraph_rag - INFO - Retrieved 4 documents
+2026-04-08 21:43:13,632 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 21:43:13,632 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:43:13,648 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following documents for relevance to the question: "What year was Disc Golf made popular?"...
+2026-04-08 21:43:20,873 - langgraph_rag - DEBUG - Grading response: 1. NOT_RELEVANT
+2. NOT_RELEVANT
+3. NOT_RELEVANT
+4. NOT_RELEVANT
+2026-04-08 21:43:20,874 - langgraph_rag - INFO - Response agent: Generating final response
+2026-04-08 21:43:20,875 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:43:20,890 - langgraph_rag - DEBUG - Generating response with prompt: What year was Disc Golf made popular?...
+2026-04-08 21:44:12,255 - langgraph_rag - INFO - Starting ingestion for: https://en.wikipedia.org/wiki/Disc_golf
+2026-04-08 21:44:12,255 - langgraph_rag - INFO - Loading web content from: https://en.wikipedia.org/wiki/Disc_golf
+2026-04-08 21:44:13,613 - langgraph_rag - INFO - Created 6 chunks from resource
+2026-04-08 21:56:02,565 - langgraph_rag - INFO - Starting ingestion for: https://en.wikipedia.org/wiki/Disc_golf
+2026-04-08 21:56:02,565 - langgraph_rag - INFO - Loading web content from: https://en.wikipedia.org/wiki/Disc_golf
+2026-04-08 21:56:03,584 - langgraph_rag - INFO - Created 6 chunks from resource
+2026-04-08 21:56:06,881 - langgraph_rag - WARNING - Batch exceeds context length, skipping 11 chunks
+2026-04-08 21:56:06,881 - langgraph_rag - INFO - Total chunks inserted: 6
+2026-04-08 21:56:06,881 - langgraph_rag - INFO - Ingestion completed successfully
+2026-04-08 21:56:13,841 - langgraph_rag - INFO - Running RAG query: What year was Disc Golf made popular?
+2026-04-08 21:56:13,900 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 21:56:13,900 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 21:56:13,961 - langgraph_rag - DEBUG - Retrieving documents for query: What year was Disc Golf made popular?...
+2026-04-08 21:56:16,055 - langgraph_rag - INFO - Retrieved 4 documents
+2026-04-08 21:56:16,057 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 21:56:16,057 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:56:16,067 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following documents for relevance to the question: "What year was Disc Golf made popular?"...
+2026-04-08 21:56:28,011 - langgraph_rag - DEBUG - Grading response: 1. NOT_RELEVANT
+2. NOT_RELEVANT
+3. NOT_RELEVANT
+4. NOT_RELEVANT
+2026-04-08 21:56:28,012 - langgraph_rag - INFO - Response agent: Generating final response
+2026-04-08 21:56:28,012 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 21:56:28,023 - langgraph_rag - DEBUG - Generating response with prompt: What year was Disc Golf made popular?...
+2026-04-08 22:05:25,253 - langgraph_rag - INFO - Running RAG query: What year was Disc Golf made popular?
+2026-04-08 22:05:25,319 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 22:05:25,320 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 22:05:25,384 - langgraph_rag - DEBUG - Retrieving documents for query: What year was Disc Golf made popular?...
+2026-04-08 22:05:28,763 - langgraph_rag - INFO - Retrieved 4 documents
+2026-04-08 22:05:28,765 - langgraph_rag - INFO - Summarization agent: Creating document summaries
+2026-04-08 22:05:28,765 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 22:05:28,775 - langgraph_rag - DEBUG - Generating response with prompt: Summarize the following document concisely, preserving all key information that could be relevant to...
+2026-04-08 22:05:46,511 - langgraph_rag - DEBUG - Created summary for document 1
+2026-04-08 22:05:46,511 - langgraph_rag - DEBUG - Generating response with prompt: Summarize the following document concisely, preserving all key information that could be relevant to...
+2026-04-08 22:05:54,154 - langgraph_rag - DEBUG - Created summary for document 2
+2026-04-08 22:05:54,154 - langgraph_rag - DEBUG - Generating response with prompt: Summarize the following document concisely, preserving all key information that could be relevant to...
+2026-04-08 22:06:07,291 - langgraph_rag - DEBUG - Created summary for document 3
+2026-04-08 22:06:07,291 - langgraph_rag - DEBUG - Generating response with prompt: Summarize the following document concisely, preserving all key information that could be relevant to...
+2026-04-08 22:06:20,402 - langgraph_rag - DEBUG - Created summary for document 4
+2026-04-08 22:06:20,403 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 22:06:20,403 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 22:06:20,413 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following document summaries for relevance to the question: "What year was Disc Golf made ...
+2026-04-08 22:06:27,222 - langgraph_rag - DEBUG - Grading response: 1. NOT_RELEVANT
+2. NOT_RELEVANT
+3. NOT_RELEVANT
+4. NOT_RELEVANT
+2026-04-08 22:06:27,225 - langgraph_rag - INFO - Response agent: Generating final response
+2026-04-08 22:06:27,225 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 22:06:27,235 - langgraph_rag - DEBUG - Generating response with prompt: What year was Disc Golf made popular?...
+2026-04-08 22:07:29,901 - langgraph_rag - INFO - Running RAG query: What year was Disc Golf made popular?
+2026-04-08 22:07:29,955 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 22:07:29,955 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 22:07:30,028 - langgraph_rag - DEBUG - Retrieving documents for query: What year was Disc Golf made popular?...
+2026-04-08 22:07:32,144 - langgraph_rag - INFO - Retrieved 4 documents
+2026-04-08 22:07:32,145 - langgraph_rag - INFO - Summarization agent: Creating document summaries
+2026-04-08 22:07:32,145 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 22:07:32,156 - langgraph_rag - DEBUG - Generating response with prompt: Summarize the following document concisely, preserving all key information that could be relevant to...
+2026-04-08 22:07:43,039 - langgraph_rag - DEBUG - Created summary for document 1
+2026-04-08 22:07:43,039 - langgraph_rag - DEBUG - Generating response with prompt: Summarize the following document concisely, preserving all key information that could be relevant to...
+2026-04-08 22:07:50,687 - langgraph_rag - DEBUG - Created summary for document 2
+2026-04-08 22:07:50,687 - langgraph_rag - DEBUG - Generating response with prompt: Summarize the following document concisely, preserving all key information that could be relevant to...
+2026-04-08 22:08:03,945 - langgraph_rag - DEBUG - Created summary for document 3
+2026-04-08 22:08:03,945 - langgraph_rag - DEBUG - Generating response with prompt: Summarize the following document concisely, preserving all key information that could be relevant to...
+2026-04-08 22:08:17,124 - langgraph_rag - DEBUG - Created summary for document 4
+2026-04-08 22:08:17,125 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 22:08:17,125 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 22:08:17,135 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following document summaries for relevance to the question: "What year was Disc Golf made ...
+2026-04-08 22:08:23,936 - langgraph_rag - DEBUG - Grading response: 1. NOT_RELEVANT
+2. NOT_RELEVANT
+3. NOT_RELEVANT
+4. NOT_RELEVANT
+2026-04-08 22:08:23,937 - langgraph_rag - INFO - Response agent: Generating final response
+2026-04-08 22:08:23,937 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 22:08:23,947 - langgraph_rag - DEBUG - Generating response with prompt: What year was Disc Golf made popular?...
+2026-04-08 22:08:44,634 - langgraph_rag - INFO - Starting ingestion for: https://en.wikipedia.org/wiki/Disc_golf
+2026-04-08 22:08:44,634 - langgraph_rag - INFO - Loading web content from: https://en.wikipedia.org/wiki/Disc_golf
+2026-04-08 22:08:45,130 - langgraph_rag - INFO - Created 6 chunks from resource
+2026-04-08 22:08:45,217 - langgraph_rag - INFO - Created new collection: documents
+2026-04-08 22:08:47,456 - langgraph_rag - WARNING - Batch exceeds context length, skipping 11 chunks
+2026-04-08 22:08:47,456 - langgraph_rag - INFO - Total chunks inserted: 6
+2026-04-08 22:08:47,456 - langgraph_rag - INFO - Ingestion completed successfully
+2026-04-08 22:08:51,417 - langgraph_rag - INFO - Running RAG query: What year was Disc Golf made popular?
+2026-04-08 22:08:51,474 - langgraph_rag - INFO - Manager agent: Coordinating retrieval and grading
+2026-04-08 22:08:51,475 - langgraph_rag - INFO - Retrieval agent: Fetching relevant documents
+2026-04-08 22:08:51,537 - langgraph_rag - DEBUG - Retrieving documents for query: What year was Disc Golf made popular?...
+2026-04-08 22:08:53,617 - langgraph_rag - INFO - Retrieved 0 documents
+2026-04-08 22:08:53,618 - langgraph_rag - INFO - Summarization agent: Creating document summaries
+2026-04-08 22:08:53,618 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 22:08:53,629 - langgraph_rag - INFO - Grading agent: Evaluating document relevance
+2026-04-08 22:08:53,630 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 22:08:53,639 - langgraph_rag - DEBUG - Generating response with prompt: Grade the following document summaries for relevance to the question: "What year was Disc Golf made ...
+2026-04-08 22:08:58,730 - langgraph_rag - DEBUG - Grading response: Please provide the document summaries! You haven't included them in your message yet. Once you paste them, I will grade each one as **RELEVANT** or **NOT_RELEVANT** based on whether it helps answer the question: *"What year was Disc Golf made popular?"*
+2026-04-08 22:08:58,730 - langgraph_rag - INFO - Using top 3 documents as no clear relevance grading found
+2026-04-08 22:08:58,731 - langgraph_rag - INFO - Response agent: Generating final response
+2026-04-08 22:08:58,731 - langgraph_rag - INFO - Initializing OllamaLLM with model: gemma4:31b
+2026-04-08 22:08:58,742 - langgraph_rag - DEBUG - Generating response with prompt: What year was Disc Golf made popular?...

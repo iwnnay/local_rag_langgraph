@@ -36,7 +36,7 @@ class ChromaInsertion:
             embedding_function=self.embedding_model,
         )
 
-    def insert_documents(self, chunks, batch_size: int = 100):
+    def insert_documents(self, chunks, batch_size: int = 100, max_chars: int = 8000):
         vectorstore = self._get_vectorstore()
         texts = [chunk.page_content for chunk in chunks]
         metadatas = [chunk.metadata for chunk in chunks]
@@ -46,9 +46,34 @@ class ChromaInsertion:
             batch_texts = texts[i : i + batch_size]
             batch_metadatas = metadatas[i : i + batch_size]
             batch_ids = ids[i : i + batch_size]
-            vectorstore.add_texts(
-                texts=batch_texts, metadatas=batch_metadatas, ids=batch_ids
-            )
-            logger.info(f"Inserted batch of {len(batch_texts)} chunks")
+
+            valid_texts, valid_metadatas, valid_ids = [], [], []
+            for text, metadata, doc_id in zip(batch_texts, batch_metadatas, batch_ids):
+                if len(text) > max_chars:
+                    subchunks = [
+                        text[j : j + max_chars] for j in range(0, len(text), max_chars)
+                    ]
+                    for k, subchunk in enumerate(subchunks):
+                        valid_texts.append(subchunk)
+                        valid_metadatas.append(metadata)
+                        valid_ids.append(f"{doc_id}_sub{k}")
+                else:
+                    valid_texts.append(text)
+                    valid_metadatas.append(metadata)
+                    valid_ids.append(doc_id)
+
+            if valid_texts:
+                try:
+                    vectorstore.add_texts(
+                        texts=valid_texts, metadatas=valid_metadatas, ids=valid_ids
+                    )
+                except Exception as e:
+                    if "context length" in str(e).lower():
+                        logger.warning(
+                            f"Batch exceeds context length, skipping {len(valid_texts)} chunks"
+                        )
+                        continue
+                    raise
+            logger.info(f"Inserted batch of {len(valid_texts)} chunks")
 
         logger.info(f"Total chunks inserted: {len(texts)}")
